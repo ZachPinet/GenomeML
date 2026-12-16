@@ -39,6 +39,12 @@ This is the maximum number of sequence-value pairs that the model will consider 
 ### TRAIN_PERCENTAGE
 This is an integer representing the percent (%) of a column file that is used for model training. Parts of a file that are unused during training will be used during testing. If the Ensemble mode is active, the TRAIN_PERCENTAGE must be a multiple of (100 / DATA_SPLITS).
 
+### ENABLE_FILTER_RANGE
+When this is set to True, any input data with values outside of the filter range is filtered out and not used for training or testing.
+
+### FILTER_RANGE_MIN and FILTER_RANGE_MAX
+When the data is loaded, any seq-value pairs with a strength value lower than the min or higher than the max will be discarded before training and testing.
+
 ### VERBOSE
 This is the verbosity of the model output. It is an integer; either 0, 1, or 2. It affects how the model displays its progress in the terminal.
 
@@ -65,9 +71,6 @@ This seed is used for all randomness so that it may reproduceable.
 
 ### WINDOW
 When this is true, the program will start by opening up the interactive window. When false, the window will never open, and the program will run without interaction using the saved config values.
-
-### USE_BATCH_CORRECTION
-When this is true, the model will use batch correction based on batches derived from the names of each column file.
 
 ### COMPLEX_OUTLIER_FILE
 This is the string name for the .txt file that will receive outlier data from a run if the Outlier Mode is 'complex' or 'both'. The file with this name will be placed into outputs/outliers_complex/. If the file already exists and has data, new data will be appended to it, rather than overwriting.
